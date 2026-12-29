@@ -19,7 +19,7 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 nguon/build.py && mkdir dist && cp index.html dist/
+      - run: python3 nguon/build.py && mkdir dist && cp -r index.html tieng dem-luot.js dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
