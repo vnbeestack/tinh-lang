@@ -1,6 +1,6 @@
 # Những bối cảnh tĩnh lặng
 
-Mười bối cảnh đứng yên như tranh, chỉ chuyển động khi bạn rê chuột hoặc chạm vào, rồi tự lặng lại. Bấm "Bật tiếng" để nghe tiếng nước, gió, chuông, dế...
+Mười bối cảnh đứng yên như tranh, chỉ chuyển động khi bạn rê chuột hoặc chạm vào, rồi tự lặng lại. Có tiếng nước, gió, chim, dế; bấm nút loa để tắt.
 
 Xem trang: https://vnbeestack.github.io/tinh-lang/
 

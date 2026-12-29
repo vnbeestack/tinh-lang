@@ -5,6 +5,8 @@ let W, H, dpr, S;               // S: đơn vị cỡ hình, theo chiều cao m�
 const CANH = [];                // danh sách bối cảnh
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
 const pick = (a, r) => a[Math.floor(r * a.length)];
+let hetBao = 0; // dòng nhắn ngắn dưới thanh chọn cảnh
+function bao(chu, ms = 6000) { let p = document.getElementById('bao'); if (!p) { p = document.createElement('p'); p.id = 'bao'; p.setAttribute('role', 'status'); document.body.append(p); } p.textContent = chu; clearTimeout(hetBao); hetBao = setTimeout(() => p.remove(), ms); }
 function rng(seed) { return () => { seed = (seed + 0x6D2B79F5) | 0;
   let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
   return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }

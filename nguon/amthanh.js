@@ -8,13 +8,13 @@ const Am = window.Am = (() => {
   // tiếng chỉ có khi chạm đúng vật
   const RIENG = { 'cua-so-mua': ['meo'], 'troi-sao': ['lua'] };
   const NGAN = { 'ho-som': ['giot', 'cheo', 'ech'], 'rung-thu': ['la'], 'bo-cong-anh': ['la'], 'dom-dom': ['ech', 'cu'], 'den-long': ['chuong', 'giot', 'cheo'], 'cua-so-mua': ['giot', 'chuong', 'sam'], 'bien-dem': ['cheo', 'soi', 'ca-voi'], 'vuon-dao': ['chuong', 'la'], 'troi-sao': ['cu', 'chuong'], 'oai-huong': ['la'] };
-  let ac = null, ra, canhId = '', nen = {}, nghi = 0, daMo = false, muon = true, lan = 0, vuaMo = -1e9;
-  try { muon = localStorage.getItem('tinh-lang-tieng') !== '0'; } catch (e) {}
+  let ac = null, ra, canhId = '', nen = {}, nghi = 0, daMo = false, muon = true, lan = 0, vuaMo = -1e9, cam = null;
+  try { muon = localStorage.getItem('tinh-lang-tat-tieng') !== '1'; } catch (e) {} // mặc định có tiếng, ai tắt thì nhớ
   const kho = {}, nho = {}, cuoi = {}, rnd = (a, b) => a + Math.random() * (b - a);
   const cach = (k, ms) => { const t = performance.now(); if (t - (nho[k] || -1e9) < ms) return false; nho[k] = t; return true; };
   const chay = () => ac && muon && ac.state === 'running';
   const tai = n => kho[n] || (kho[n] = fetch('tieng/' + n + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, loi) => ac.decodeAudioData(b, ok, loi))).then(b => (kho[n].b = b)).catch(() => { delete kho[n]; }));
-  function dung() { ac = new (window.AudioContext || window.webkitAudioContext)(); const n = ac.createDynamicsCompressor(); n.threshold.value = -12; n.ratio.value = 4; n.release.value = .3; n.connect(ac.destination); ra = ac.createGain(); ra.gain.value = 1.5; ra.connect(n); }
+  function dung() { ac = new (window.AudioContext || window.webkitAudioContext)(); const n = ac.createDynamicsCompressor(); n.threshold.value = -14; n.knee.value = 10; n.ratio.value = 9; n.release.value = .25; n.connect(ac.destination); ra = ac.createGain(); ra.gain.value = 3; ra.connect(n); }
   const loa = (nut, x) => { if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, (x - .5) * 1.5)); nut.connect(p); p.connect(ra); } else nut.connect(ra); };
   // Phát một đoạn ngắn, chọn ngẫu nhiên và hơi lệch cao độ để không lặp lại y hệt
   function phat(n, x = .5, g = .3, o = {}) { const b = kho[n] && kho[n].b; if (!b) return; const c = C[n]; let i = Math.floor(Math.random() * c.length); if (i === cuoi[n]) i = (i + 1) % c.length; cuoi[n] = i; const s = ac.createBufferSource(), e = ac.createGain(), t = ac.currentTime + (o.tre || 0); s.buffer = b; s.playbackRate.value = (o.cao || 1) * rnd(.93, 1.07); e.gain.value = g; let d = e; s.connect(e); if (o.toi) { d = ac.createBiquadFilter(); d.type = 'lowpass'; d.frequency.value = o.toi; e.connect(d); } loa(d, x); s.start(t, c[i][0] + .025, c[i][1]); }
@@ -50,17 +50,23 @@ const Am = window.Am = (() => {
 
   const nut = () => document.getElementById('loa');
   function capNhat() { const b = nut(), k = daMo && muon; b.classList.toggle('bat', k); b.classList.toggle('moi', !k); b.setAttribute('aria-pressed', k); b.setAttribute('aria-label', k ? 'Tắt tiếng' : 'Bật tiếng'); }
+  // iPhone coi tiếng của trang web như chuông nên tắt khi máy im lặng; xin phát như nhạc
+  function nhuNhac() { try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; return; } } catch (e) {}
+    if (!/iP(hone|ad|od)|Macintosh.*Mobile/.test(navigator.userAgent)) return; if (!cam) { const n = 4000, b = new Uint8Array(44 + n).fill(128), v = new DataView(b.buffer), c = (o, t) => [...t].forEach((k, i) => { b[o + i] = k.charCodeAt(0); }); c(0, 'RIFF'); v.setUint32(4, 36 + n, true); c(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); c(36, 'data'); v.setUint32(40, n, true); cam = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); cam.loop = true; cam.setAttribute('playsinline', ''); } cam.play().catch(() => {}); }
+  const ngung = () => { if (cam) cam.pause(); return ac.suspend(); };
+  // Bấm loa xong mà vẫn im thì nói rõ vì sao
+  function kiem() { const l = lan; setTimeout(() => { if (!muon || l !== lan) return; if (!daMo || ac.state !== 'running') bao('Trình duyệt chưa cho phát tiếng. Hãy bấm lại nút loa.'); else if (!Object.keys(nen).length) bao('Chưa tải được âm thanh. Hãy kiểm tra mạng rồi bấm lại nút loa.'); }, 7000); }
   async function mo() { // trình duyệt chỉ cho phát tiếng sau một cú bấm
-    if (!muon) return; if (!ac) { try { dung(); } catch (e) { return; } } if (ac.state !== 'running') { try { await ac.resume(); } catch (e) { return; } } if (ac.state !== 'running') return;
-    if (!daMo) { daMo = true; nghi = vuaMo = performance.now(); if (canhId) moNen(canhId); Dem.ghi('bat-tieng', 'Bật tiếng'); } capNhat(); }
-  const thuc = () => { nghi = performance.now(); if (daMo && muon && ac.state !== 'running' && !document.hidden) ac.resume().then(capNhat); };
-  setInterval(() => { if (daMo && ac.state === 'running' && performance.now() - nghi > 25000) ac.suspend(); }, 3000); // nghỉ hẳn khi không ai chạm
-  document.addEventListener('visibilitychange', () => { if (daMo && document.hidden) ac.suspend(); });
+    if (!muon) return; nhuNhac(); if (!ac) { try { dung(); } catch (e) { return; } } if (ac.state !== 'running') { try { await ac.resume(); } catch (e) { return; } } if (ac.state !== 'running') return;
+    if (!daMo) { daMo = true; nghi = vuaMo = performance.now(); if (canhId) moNen(canhId); Dem.ghi('bat-tieng', 'Nghe có tiếng'); bao('Đang bật tiếng. Bấm nút loa để tắt.'); kiem(); } capNhat(); }
+  const thuc = () => { nghi = performance.now(); if (daMo && muon && ac.state !== 'running' && !document.hidden) { if (cam) cam.play().catch(() => {}); ac.resume().then(capNhat); } };
+  setInterval(() => { if (daMo && ac.state === 'running' && performance.now() - Math.max(nghi, vuaMo) > 25000) ngung(); }, 3000); // nghỉ hẳn khi không ai chạm
+  document.addEventListener('visibilitychange', () => { if (daMo && document.hidden) ngung(); });
   return {
     mo, capNhat,
-    nut() { if (daMo && muon) { muon = false; ac.suspend().then(capNhat); } else { muon = true; try { navigator.audioSession.type = 'playback'; } catch (e) {} // iPhone: đã chủ động bấm loa thì vẫn kêu khi máy gạt im lặng
-      vuaMo = performance.now(); if (daMo) ac.resume().then(() => { capNhat(); dang(1, true); }); else mo(); } try { localStorage.setItem('tinh-lang-tieng', muon ? '1' : '0'); } catch (e) {} nghi = performance.now(); capNhat(); },
-    canh(id) { canhId = id; const c = CANH.find(c => c.id === id); Dem.ghi('xem-' + id, 'Xem cảnh: ' + c.ten); if (daMo) moNen(id); },
+    nut() { if (daMo && muon) { muon = false; ngung().then(capNhat); bao('Đã tắt tiếng.', 2500); } else { muon = true;
+      vuaMo = performance.now(); if (daMo) { nhuNhac(); ac.resume().then(() => { capNhat(); dang(1, true); }); } else mo(); } try { muon ? localStorage.removeItem('tinh-lang-tat-tieng') : localStorage.setItem('tinh-lang-tat-tieng', '1'); if (!muon) Dem.ghi('tat-tieng', 'Tắt tiếng'); } catch (e) {} nghi = performance.now(); capNhat(); },
+    canh(id) { canhId = id; const c = CANH.find(c => c.id === id); Dem.ghi('xem-' + id, 'Xem cảnh: ' + c.ten); if (daMo) moNen(id); else if (muon) { try { if (!ac) dung(); [...(NEN[id] || []).map(n => n[0]), ...(NGAN[id] || [])].forEach(tai); } catch (e) {} mo(); } }, // tải sẵn để chạm là nghe ngay; trình duyệt nào cho phép thì kêu luôn
     cham(c, x, y, d) { Dem.ghi('cham-' + c.id, 'Chạm vào cảnh: ' + c.ten); thuc(); if (!chay()) return; dang(d / S * 6); const f = CHAM[c.id]; if (f) f(c, x, y, d); },
     bam(c, x, y) { thuc(); if (!chay()) return; dang(1); if (c.id === 'rung-thu') for (let i = 0; i < 4; i++) phat('la', x / W, .4, { tre: i * .13, cao: 1.1 }); if (c.id === 'cua-so-mua' && y < H * .85 && cach('sam', 20000)) phat('sam', .3, .26, { cao: .85, toi: 900 }); },
     xem(c) { if (!chay()) return; const f = XEM[c.id]; if (f) f(c); },

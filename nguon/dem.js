@@ -5,7 +5,7 @@ const MA = 'tinhlang10canh';
 const Dem = (() => {
   const q = new URLSearchParams(location.search), da = new Set(), cho = []; let ban = false, giay = 0;
   if (q.has('toi') || q.has('dem')) { const toi = q.has('toi'); let ok = true; try { toi ? localStorage.setItem('skipgc', 't') : localStorage.removeItem('skipgc'); } catch (e) { ok = false; }
-    history.replaceState(null, '', location.pathname + location.hash); const p = document.createElement('p'); p.id = 'bao'; p.setAttribute('role', 'status'); p.textContent = !ok ? 'Trình duyệt này không lưu được lựa chọn' : toi ? 'Đã nhớ: lượt xem từ trình duyệt này sẽ không được đếm' : 'Lượt xem từ trình duyệt này sẽ được đếm lại'; document.body.append(p); setTimeout(() => p.remove(), 7000); }
+    history.replaceState(null, '', location.pathname + location.hash); bao(!ok ? 'Trình duyệt này không lưu được lựa chọn' : toi ? 'Đã nhớ: lượt xem từ trình duyệt này sẽ không được đếm' : 'Lượt xem từ trình duyệt này sẽ được đếm lại', 7000); }
   if (MA) { window.goatcounter = { endpoint: 'https://' + MA + '.goatcounter.com/count', path: () => location.pathname, no_events: true }; const s = document.createElement('script'); s.async = true; s.src = 'dem-luot.js'; s.onload = () => { ban = true; }; document.head.append(s); }
   function ghi(ma, ten) { if (!MA || da.has(ma)) return; da.add(ma); cho.push([ma, ten]); } // mỗi việc chỉ đếm một lần trong một lượt xem
   if (MA) { setInterval(() => { if (ban && cho.length) { const [path, title] = cho.shift(); window.goatcounter.count({ path, title, event: true }); } }, 700); // gửi giãn nhịp
