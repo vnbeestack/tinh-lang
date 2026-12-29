@@ -8,19 +8,21 @@
   body, button { font: 400 16px/1.4 "Palatino Linotype", Palatino, "Times New Roman", serif; }
   #man { position: fixed; inset: 0; background: #14262a; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
   .chuyen #man { opacity: 1; }
-  #menu { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 44px minmax(190px, auto) 44px; padding: 3px; background: rgba(16, 32, 36, .72); border-radius: 10px; }
+  #menu { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); width: max-content; display: grid; grid-template-columns: 44px minmax(150px, auto) 44px auto; padding: 3px; background: rgba(16, 32, 36, .72); border-radius: 10px; }
   #menu button { border: 0; background: none; color: #f3ead6; min-height: 40px; padding: 6px 14px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
   #menu button:hover { background: rgba(255, 244, 220, .14); }
   #menu button[aria-current] { background: #f3e6c8; color: #1c3034; }
   #menu button:focus-visible { outline: 2px solid #f3e6c8; outline-offset: -2px; }
   #menu svg { display: block; margin: auto; } #truoc, #sau { padding: 0 !important; }
+  #menu #loa { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; padding: 0 12px; } #loa svg { flex: none; margin: 0 !important; } #loa span, #loa .song { display: none; } #loa.moi span, #loa.bat .song { display: inline; } #loa.bat .cheo, #loa.moi .cheo { display: none; }
+  @media (max-width: 375px) { #menu #loa span { display: none; } }
   #ds { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 6px; max-height: calc(100vh - 100px); overflow: auto; background: rgba(16, 32, 36, .92); border-radius: 10px; } #ds[hidden] { display: none; }
   #ds button { text-align: left; }
   #goi { position: fixed; left: 50%; bottom: 4vh; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); box-sizing: border-box; margin: 0; padding: 7px 16px; border-radius: 8px; text-align: center; pointer-events: none; color: #fbf1e0; background: rgba(16, 32, 36, .6); transition: opacity 1.6s ease; }
   #goi.an { opacity: 0; }
 </style></head>
 <body>
-<canvas id="canh" role="img"></canvas><div id="ho"></div><p id="goi"></p><div id="man"></div><nav id="menu" aria-label="Chọn bối cảnh"><button type="button" id="truoc" aria-label="Cảnh trước"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" id="ten" aria-expanded="false" aria-controls="ds"></button><button type="button" id="sau" aria-label="Cảnh sau"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button><div id="ds" hidden></div></nav>
+<canvas id="canh" role="img"></canvas><div id="ho"></div><p id="goi"></p><div id="man"></div><nav id="menu" aria-label="Chọn bối cảnh"><button type="button" id="truoc" aria-label="Cảnh trước"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" id="ten" aria-expanded="false" aria-controls="ds"></button><button type="button" id="sau" aria-label="Cảnh sau"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button><button type="button" id="loa" class="moi" aria-pressed="false" aria-label="Bật tiếng"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v4h2.6L9 14V4L5.6 7z"/><path class="song" d="M11.6 6.8a3.2 3.2 0 0 1 0 4.4M13.6 4.8a6 6 0 0 1 0 8.4"/><path class="cheo" d="m12 7.2 3.6 3.6m0-3.6L12 10.8"/></svg><span>Bật tiếng</span></button><div id="ds" hidden></div></nav>
 <script>
 /*JS*/
 </script>

@@ -1,6 +1,6 @@
 # Những bối cảnh tĩnh lặng
 
-Mười bối cảnh đứng yên như tranh, chỉ chuyển động khi bạn rê chuột hoặc chạm vào, rồi tự lặng lại.
+Mười bối cảnh đứng yên như tranh, chỉ chuyển động khi bạn rê chuột hoặc chạm vào, rồi tự lặng lại. Bấm "Bật tiếng" để nghe tiếng nước, gió, chuông, dế...
 
 Xem trang: https://vnbeestack.github.io/tinh-lang/
 
@@ -22,4 +22,4 @@ Mỗi lần đẩy lên nhánh `main`, `.github/workflows/deploy.yml` tự ghép
 
 ## Công nghệ
 
-HTML, Canvas 2D, WebGL và JavaScript thuần. Toàn bộ hình vẽ bằng code, không dùng ảnh hay thư viện ngoài.
+HTML, Canvas 2D, WebGL, Web Audio và JavaScript thuần. Toàn bộ hình và tiếng tạo bằng code, không dùng ảnh, file nhạc hay thư viện ngoài.
