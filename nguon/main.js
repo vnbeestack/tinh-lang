@@ -27,6 +27,6 @@ cv.addEventListener('pointerdown', e => { moDs(false); if (!canh || canh.ho) ret
 addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) ke(k); if (e.key === 'Escape') moDs(false); });
 addEventListener('hashchange', () => mo(location.hash.slice(1)));
 document.getElementById('loa').onclick = e => { e.stopPropagation(); Am.nut(); }; Am.capNhat();
-for (const k of ['pointerdown', 'pointerup', 'keydown']) addEventListener(k, e => { if (!e.target.closest || !e.target.closest('#loa')) Am.mo(); }, true);
+for (const k of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(k, e => { if (!e.target.closest || !e.target.closest('#loa')) Am.mo(); }, true);
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(dung, 120); });
 mo(location.hash.slice(1) || 'rung-thu');

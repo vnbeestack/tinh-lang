@@ -473,7 +473,7 @@ function drawOverlay() {
 
 /* ---------- Tiếng: nhờ trang chính phát giúp, mở riêng thì im lặng ---------- */
 const tieng = (x, a, bay) => { try { parent.Am && parent.Am.ho(x / W, a, bay); } catch (e) {} };
-for (const k of ['pointerdown', 'pointerup']) addEventListener(k, () => { try { parent.Am && parent.Am.mo(); } catch (e) {} }, true);
+for (const k of ['pointerdown', 'pointerup', 'touchend', 'click']) addEventListener(k, () => { try { parent.Am && parent.Am.mo(); } catch (e) {} }, true);
 
 /* ---------- Vòng lặp: chỉ chạy khi có chuyển động ---------- */
 function render() { drawWater(); drawOverlay(); veVat(); }
