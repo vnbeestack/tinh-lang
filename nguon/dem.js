@@ -1,7 +1,7 @@
 /* ========== ĐẾM LƯỢT XEM VÀ TƯƠNG TÁC (GoatCounter, không cookie) ==========
    MA là mã đăng ký ở goatcounter.com, ví dụ 'tinhlang' cho tinhlang.goatcounter.com. Để trống thì không đếm gì.
    Mở trang với ?toi để thiết bị này không bị đếm, ?dem để đếm lại. */
-const MA = '';
+const MA = 'tinhlang10canh';
 const Dem = (() => {
   const q = new URLSearchParams(location.search), da = new Set(), cho = []; let ban = false, giay = 0;
   if (q.has('toi') || q.has('dem')) { const toi = q.has('toi'); let ok = true; try { toi ? localStorage.setItem('skipgc', 't') : localStorage.removeItem('skipgc'); } catch (e) { ok = false; }
